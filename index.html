@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Let's Talk in English! 五福國小英語發音練習</title>
+<style>
+  :root{
+    --ink:#17324f; --muted:#5b7186; --paper:#fffdf7; --blue:#1677c8; --sky:#dff3ff;
+    --orange:#ff8a3d; --pink:#ff5d8f; --green:#20a779; --purple:#7c5cff; --line:#d9e6f2;
+    --shadow:0 10px 28px rgba(23,50,79,.13); --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);
+    background:linear-gradient(180deg,#eaf7ff 0,#fff8e8 48%,#fff 100%);min-height:100vh}
+  button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .wrap{width:min(1060px,100%);margin:0 auto;padding:18px 16px 42px}
+  header{text-align:center;padding:24px 12px 18px}
+  .school{display:inline-block;background:#fff;border:2px solid #bfe3ff;color:#1167aa;font-weight:800;
+    padding:6px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(22,119,200,.12)}
+  h1{font-size:clamp(2rem,6vw,4rem);line-height:1.05;margin:16px 0 8px;letter-spacing:.01em}
+  h1 .talk{color:var(--blue)} h1 .english{color:var(--pink)}
+  .subtitle{font-size:clamp(1.05rem,3vw,1.35rem);font-weight:800;color:#405d76;margin:0}
+  .hint{color:var(--muted);margin:10px auto 0;max-width:720px;line-height:1.65}
+  .section-title{display:flex;align-items:center;gap:12px;margin:28px 2px 14px;font-size:1.35rem}
+  .section-title::after{content:"";height:3px;flex:1;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--pink),var(--orange))}
+  .page-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .page-card{border:0;text-align:left;background:rgba(255,255,255,.94);border-radius:var(--radius);padding:18px;
+    box-shadow:var(--shadow);min-height:132px;position:relative;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease}
+  .page-card:hover,.page-card:focus-visible{transform:translateY(-3px);box-shadow:0 16px 34px rgba(23,50,79,.18);outline:3px solid #9fd7ff}
+  .page-card::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:var(--accent,var(--blue))}
+  .page-no{font-size:.95rem;font-weight:900;color:var(--accent,var(--blue));letter-spacing:.08em}
+  .page-name{font-size:1.28rem;font-weight:900;line-height:1.3;margin:8px 0 5px}
+  .page-desc{color:var(--muted);line-height:1.45;font-size:.96rem}
+  .toolbar{position:sticky;top:0;z-index:20;background:rgba(255,253,247,.94);backdrop-filter:blur(12px);
+    border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:12px;margin:8px 0 18px}
+  .toolbar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .nav-btn,.action-btn,.speed-btn{border:0;border-radius:999px;padding:11px 17px;font-weight:900;background:#fff;color:var(--ink);
+    box-shadow:inset 0 0 0 2px var(--line)}
+  .nav-btn:hover,.action-btn:hover,.speed-btn:hover{box-shadow:inset 0 0 0 2px #9fd7ff}
+  .action-btn.primary{background:var(--blue);color:#fff;box-shadow:0 8px 18px rgba(22,119,200,.25)}
+  .action-btn.stop{background:#fff1f4;color:#c9184a;box-shadow:inset 0 0 0 2px #ffc2d1}
+  .speed{display:flex;background:#eef6fc;border-radius:999px;padding:4px;gap:4px}
+  .speed-btn{box-shadow:none;padding:8px 14px;background:transparent;color:var(--muted)}
+  .speed-btn[aria-pressed="true"]{background:#fff;color:var(--blue);box-shadow:0 3px 10px rgba(23,50,79,.13)}
+  .page-head{background:linear-gradient(135deg,#fff,#eef9ff);border:1px solid var(--line);border-radius:26px;
+    padding:24px;box-shadow:var(--shadow);margin-bottom:18px}
+  .kicker{font-weight:900;color:var(--pink);letter-spacing:.08em}
+  .page-head h2{font-size:clamp(1.8rem,5vw,3rem);margin:6px 0 6px;line-height:1.15}
+  .page-head p{margin:0;color:var(--muted);line-height:1.65;font-size:1.05rem}
+  .items{display:grid;gap:16px}
+  .item{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 8px 22px rgba(23,50,79,.09)}
+  .item-title{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--accent,var(--blue));
+    color:#fff;font-size:1.2rem;font-weight:1000;flex:0 0 auto}
+  .item-title h3{margin:0;font-size:1.18rem}
+  .lines{display:grid;gap:10px}
+  .line{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:#f8fcff;border:2px solid transparent;
+    border-radius:18px;padding:14px 14px 14px 18px;transition:background .15s,border-color .15s,transform .15s}
+  .line.playing{background:#fff4d6;border-color:#ffc94d;transform:scale(1.01)}
+  .en{font-size:clamp(1.35rem,4.4vw,2rem);font-weight:900;line-height:1.28;overflow-wrap:anywhere}
+  .zh{color:var(--muted);font-size:1.05rem;line-height:1.5;margin-top:4px}
+  .play{width:62px;height:62px;border:0;border-radius:50%;background:linear-gradient(145deg,var(--orange),var(--pink));
+    color:#fff;font-size:1.55rem;font-weight:1000;box-shadow:0 9px 20px rgba(255,93,143,.3);display:grid;place-items:center}
+  .play:active{transform:scale(.96)}
+  .note{background:#fff8db;border:2px dashed #f2c94c;border-radius:20px;padding:20px;line-height:1.75;font-size:1.08rem}
+  .note strong{color:#8a5a00}
+  .bottom-nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+  footer{text-align:center;color:var(--muted);line-height:1.7;margin-top:34px}
+  .hidden{display:none!important}
+  /* 活潑可愛、色彩繽紛版 */
+  body{background:
+    radial-gradient(circle at 8% 8%,rgba(255,209,102,.55) 0 54px,transparent 55px),
+    radial-gradient(circle at 92% 12%,rgba(255,93,143,.28) 0 72px,transparent 73px),
+    radial-gradient(circle at 88% 72%,rgba(76,201,240,.30) 0 86px,transparent 87px),
+    radial-gradient(circle at 5% 82%,rgba(124,92,255,.22) 0 68px,transparent 69px),
+    linear-gradient(180deg,#dff6ff 0,#fff7d6 42%,#ffeef6 76%,#eafff4 100%)}
+  header{position:relative;overflow:hidden;background:rgba(255,255,255,.88);border:4px solid #fff;border-radius:34px;
+    box-shadow:0 18px 42px rgba(124,92,255,.18);padding:30px 18px 26px;margin-top:8px}
+  header::before{content:"";position:absolute;inset:0 0 auto;height:14px;
+    background:linear-gradient(90deg,#ff5d8f,#ff9f1c,#ffd166,#20c997,#4cc9f0,#7c5cff)}
+  header::after{content:"★  ●  ★  ●  ★";position:absolute;right:22px;top:28px;color:#ffb703;font-size:1.05rem;letter-spacing:.35em;opacity:.85}
+  .school{background:linear-gradient(90deg,#ff5d8f,#ff9f1c);border:0;color:#fff;font-size:1.02rem;padding:9px 18px;
+    box-shadow:0 8px 18px rgba(255,93,143,.28)}
+  h1{text-shadow:0 4px 0 rgba(255,209,102,.55)}
+  h1 .talk{color:#118ab2} h1 .english{color:#ef476f}
+  .subtitle{display:inline-block;background:#fff3bf;color:#7a4b00;border-radius:999px;padding:7px 18px;box-shadow:inset 0 0 0 2px #ffd166}
+  .hint{font-weight:700;color:#486581}
+  .section-title{color:#17324f;background:rgba(255,255,255,.72);border-radius:999px;padding:10px 16px;box-shadow:0 8px 20px rgba(23,50,79,.08)}
+  .section-title::before{content:"★";color:#ffb703;font-size:1.35rem}
+  .section-title::after{height:8px;background:linear-gradient(90deg,#ff5d8f,#ff9f1c,#ffd166,#20c997,#4cc9f0,#7c5cff)}
+  .page-card{border:3px solid rgba(255,255,255,.95);border-radius:28px;box-shadow:0 14px 28px rgba(23,50,79,.14)}
+  .page-card::before{height:12px;background:linear-gradient(90deg,var(--accent),#ffd166,var(--accent))}
+  .page-card::after{content:"★";position:absolute;right:14px;bottom:8px;font-size:2rem;color:var(--accent);opacity:.18}
+  .page-card:nth-child(6n+1){background:linear-gradient(145deg,#fff,#ffe5ef)}
+  .page-card:nth-child(6n+2){background:linear-gradient(145deg,#fff,#fff0d6)}
+  .page-card:nth-child(6n+3){background:linear-gradient(145deg,#fff,#e2fbe9)}
+  .page-card:nth-child(6n+4){background:linear-gradient(145deg,#fff,#dff6ff)}
+  .page-card:nth-child(6n+5){background:linear-gradient(145deg,#fff,#eeeaff)}
+  .page-card:nth-child(6n+6){background:linear-gradient(145deg,#fff,#fff8bf)}
+  .page-no{display:inline-block;background:#fff;border-radius:999px;padding:4px 10px;box-shadow:0 4px 10px rgba(23,50,79,.10)}
+  .toolbar{border:3px solid #fff;background:linear-gradient(90deg,rgba(255,229,239,.96),rgba(255,247,214,.96),rgba(223,246,255,.96));
+    border-radius:24px}
+  .nav-btn{background:#fff;box-shadow:inset 0 0 0 3px #bde0fe,0 6px 14px rgba(23,50,79,.08)}
+  .action-btn.primary{background:linear-gradient(90deg,#118ab2,#7c5cff);box-shadow:0 10px 20px rgba(124,92,255,.28)}
+  .speed{background:rgba(255,255,255,.82);box-shadow:inset 0 0 0 2px #ffd6e8}
+  .speed-btn[aria-pressed="true"]{background:linear-gradient(90deg,#ffd166,#ffb703);color:#5c3d00}
+  .page-head{position:relative;overflow:hidden;border:4px solid #fff;border-radius:32px;
+    background:linear-gradient(135deg,#ffe5ef 0,#fff7d6 38%,#dff6ff 72%,#e2fbe9 100%)}
+  .page-head::after{content:"♪  ★  ♪";position:absolute;right:24px;top:20px;color:#ef476f;font-size:1.5rem;letter-spacing:.25em;opacity:.65}
+  .kicker{display:inline-block;background:#fff;color:#d9046c;border-radius:999px;padding:5px 12px;box-shadow:0 5px 12px rgba(217,4,108,.14)}
+  .item{border:3px solid #fff;border-radius:30px;box-shadow:0 14px 30px rgba(23,50,79,.12)}
+  .item:nth-child(6n+1){background:linear-gradient(145deg,#fff,#fff0f6)}
+  .item:nth-child(6n+2){background:linear-gradient(145deg,#fff,#fff7df)}
+  .item:nth-child(6n+3){background:linear-gradient(145deg,#fff,#eafff3)}
+  .item:nth-child(6n+4){background:linear-gradient(145deg,#fff,#eaf7ff)}
+  .item:nth-child(6n+5){background:linear-gradient(145deg,#fff,#f1edff)}
+  .item:nth-child(6n+6){background:linear-gradient(145deg,#fff,#fffbe6)}
+  .num{width:48px;height:48px;border:3px solid #fff;box-shadow:0 8px 16px rgba(23,50,79,.18);font-size:1.3rem}
+  .line{background:rgba(255,255,255,.88);border-radius:22px;box-shadow:inset 0 0 0 2px rgba(189,224,254,.75)}
+  .line:nth-child(even){box-shadow:inset 0 0 0 2px rgba(255,194,209,.85)}
+  .line.playing{background:#fff3bf;border-color:#ffb703;box-shadow:0 0 0 4px rgba(255,183,3,.22)}
+  .play{border:4px solid #fff;background:linear-gradient(145deg,#ff9f1c,#ef476f);box-shadow:0 12px 24px rgba(239,71,111,.34)}
+  .note{border:3px dashed #ff9f1c;background:linear-gradient(145deg,#fffbe6,#ffeef6);border-radius:26px}
+  footer{font-weight:800;color:#486581;background:rgba(255,255,255,.66);border-radius:999px;padding:10px 16px}
+  /* 高對比文字：避免按鈕預設字色或粉彩底色造成文字太白 */
+  button{color:#102a43}
+  .page-card{color:#102a43}
+  .page-name{color:#102a43}
+  .page-desc{color:#334e68;font-weight:700}
+  .page-no{color:#102a43}
+  .section-title{color:#102a43}
+  .hint{color:#334e68}
+  .page-head h2,.item-title h3,.en{color:#102a43}
+  .page-head p,.zh{color:#334e68;font-weight:700}
+  .note{color:#243b53}
+  footer{color:#334e68}
+  .school{background:linear-gradient(90deg,#d9046c,#e85d04);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .subtitle{color:#5c3d00}
+  .kicker{color:#b00057}
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  @media (max-width:640px){
+    .wrap{padding:12px 12px 34px}.page-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .page-card{min-height:122px;padding:16px 14px}.page-name{font-size:1.12rem}.page-desc{font-size:.9rem}
+    .toolbar{border-radius:18px}.toolbar-row{align-items:stretch}.speed{order:3;width:100%}.speed-btn{flex:1}
+    .action-btn{flex:1}.line{grid-template-columns:1fr auto;padding:13px}.play{width:56px;height:56px}
+    .item{padding:14px}.page-head{padding:20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="school">霧峰區五福國小・六年級</span>
+    <h1>Let's <span class="talk">Talk</span> in <span class="english">English!</span></h1>
+    <p class="subtitle">英語手冊發音練習</p>
+    <p class="hint">翻開紙本手冊，選擇同一頁，點播放按鈕聽單字或句子。先跟著唸熟，再帶手冊找老師認證。</p>
+  </header>
+
+  <main id="home" aria-label="選擇手冊頁面"></main>
+
+  <main id="reader" class="hidden" aria-label="手冊頁面發音練習">
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <button class="nav-btn" id="backBtn" type="button">← 選頁面</button>
+        <div class="speed" aria-label="播放速度">
+          <button class="speed-btn" id="normalBtn" type="button" aria-pressed="true">正常速度</button>
+          <button class="speed-btn" id="slowBtn" type="button" aria-pressed="false">慢速跟讀</button>
+        </div>
+        <button class="action-btn primary" id="playAllBtn" type="button">▶ 播放整頁</button>
+        <button class="action-btn stop hidden" id="stopBtn" type="button">■ 停止</button>
+      </div>
+    </div>
+    <section class="page-head">
+      <div class="kicker" id="pageKicker"></div>
+      <h2 id="pageTitle"></h2>
+      <p id="pageIntro"></p>
+    </section>
+    <section class="items" id="items"></section>
+    <nav class="bottom-nav" aria-label="上一頁與下一頁">
+      <button class="nav-btn" id="prevBtn" type="button">← 上一頁</button>
+      <button class="nav-btn" id="nextBtn" type="button">下一頁 →</button>
+    </nav>
+  </main>
+
+  <footer>練習完成後，請帶紙本英語手冊找老師認證核章。</footer>
+</div>
+
+<script>
+const L=(en,zh,say)=>({en,zh,say:say||en});
+const I=(title,lines)=>({title,lines});
+const PAGES=[
+ {page:1,group:"封面與規則",name:"Let's Talk in English!",desc:"自我介紹",accent:"#ff5d8f",intro:"先聽封面上的自我介紹，再把名字換成自己的英文名字練習。",items:[
+   I("自我介紹",[L("Hi! My name is ____.","嗨！我的名字是＿＿。","Hi! My name is."),L("I am a sixth-grader.","我是六年級學生。")])
+ ]},
+ {page:2,group:"封面與規則",name:"英語日實施規則",desc:"每週二檢核",accent:"#7c5cff",intro:"這一頁是中文規則，沒有英文發音。",note:"<strong>五福英語日：</strong>每週二下課可進行生活會話及主題英語檢核，每個句子至少經過 3 位教師認證核章才算精熟。每月完成當月進度者，由導師蓋 3 點榮譽點數；期末整本手冊檢核完成達標者頒獎鼓勵。配合英語課程背誦單字過關者，可加蓋榮譽點數。",items:[]},
+ {page:3,group:"單字補給站",name:"Words 單字補給站",desc:"國家・疾病・食物",accent:"#20a779",intro:"點每個單字旁的播放按鈕，聽一次、跟著唸一次。",items:[
+   I("國家",[L("Australia","澳大利亞"),L("Korea","韓國"),L("China","中國"),L("Vietnam","越南"),L("India","印度"),L("Canada","加拿大"),L("France","法國"),L("United Kingdom","英國（the UK）"),L("the UK","英國"),L("United States","美國（the USA）"),L("the USA","美國"),L("Indonesia","印尼")]),
+   I("疾病",[L("cold","感冒"),L("cough","咳嗽"),L("fever","發燒"),L("headache","頭痛"),L("stomachache","胃痛"),L("toothache","牙痛"),L("runny nose","流鼻水"),L("sore throat","喉嚨痛")]),
+   I("食物",[L("hamburger","漢堡"),L("steak","牛排"),L("French fries","炸薯條"),L("fruit","水果"),L("spaghetti","義大利麵"),L("cake","蛋糕"),L("fried chicken","炸雞"),L("bread","麵包"),L("corn soup","玉米濃湯"),L("dumplings","水餃")])
+ ]},
+ {page:4,group:"生活會話",name:"Dialogue 生活會話",desc:"九～十月・1～6",accent:"#1677c8",intro:"依編號練習。替換字已拆成完整句子，可以分別聽。",items:[
+   I("1",[L("Where are you from?","你來自哪裡？"),L("I'm from Taiwan.","我來自台灣。")]),
+   I("2",[L("Is he from India?","他來自印度嗎？"),L("Is she from India?","她來自印度嗎？"),L("Yes, he does.","是的，他是。"),L("Yes, she does.","是的，她是。"),L("No, he doesn't.","不，他不是。"),L("No, she doesn't.","不，她不是。"),L("He's from France.","他來自法國。"),L("She's from France.","她來自法國。")]),
+   I("3",[L("That's right.","那就對了。")]),
+   I("4",[L("Glad to see you.","好開心見到你。")]),
+   I("5",[L("My name is ____.","我叫＿＿。","My name is."),L("I am twelve years old.","我 12 歲。")]),
+   I("6",[L("I am in grade six.","我六年級。"),L("I was born in Taichung.","我出生於台中。")])
+ ]},
+ {page:5,group:"生活會話",name:"Dialogue 生活會話",desc:"九～十月・7～11",accent:"#1677c8",intro:"疾病單字可以回到第 3 頁單字補給站練習。",items:[
+   I("7",[L("What's wrong?","怎麼了？"),L("I have a headache.","我頭痛。")]),
+   I("8",[L("Does he have a fever?","他發燒嗎？"),L("Does she have a fever?","她發燒嗎？")]),
+   I("9",[L("Yes, he does.","是的。"),L("Yes, she does.","是的。"),L("No, he doesn't.","不，他咳嗽。"),L("No, she doesn't.","不，她咳嗽。"),L("He has a cough.","他咳嗽。"),L("She has a cough.","她咳嗽。")]),
+   I("10",[L("What's the matter?","怎麼了？")]),
+   I("11",[L("Is everything OK?","一切都安好嗎？"),L("Get well soon.","早日康復。")])
+ ]},
+ {page:6,group:"生活會話",name:"Dialogue 生活會話",desc:"十～十一月・1～6",accent:"#ff8a3d",intro:"食物單字可以回到第 3 頁單字補給站練習。",items:[
+   I("1",[L("What would you like to eat?","你想要吃什麼？"),L("I'd like some pizza, please.","我想要（請給我）披薩。")]),
+   I("2",[L("Would you like some noodles?","你想要一些麵嗎？"),L("Yes, please.","好的。"),L("No, thank you.","不了，謝謝你。")]),
+   I("3",[L("Could I get a hamburger and fries, please?","可以給我一份漢堡和薯條嗎？")]),
+   I("4",[L("I'm looking forward to it.","我非常期待。")]),
+   I("5",[L("There are ____ people in my family.","我家有（幾人）。","There are people in my family.")]),
+   I("6",[L("They are my grandfather.","他們是我的爺爺。"),L("They are my grandmother.","他們是我的奶奶。"),L("They are my father.","他們是我的爸爸。"),L("They are my mother.","他們是我的媽媽。"),L("They are my sister.","他們是我的姊／妹。"),L("They are my brother.","他們是我的兄／弟。"),L("They are my uncle.","他們是我的伯／叔／舅。"),L("They are my aunt.","他們是我的阿姨／姑姑。")])
+ ]},
+ {page:7,group:"生活會話",name:"Dialogue 生活會話",desc:"十～十一月・7～12",accent:"#ff8a3d",intro:"這一頁的檢核表在手冊第 8 頁。",items:[
+   I("7",[L("What time do you get up?","你幾點起床？"),L("I get up at six thirty.","我六點半起床。")]),
+   I("8",[L("Do you have lunch at twelve?","你十二點吃午餐嗎？"),L("Yes, I do.","是的。"),L("No, I don't.","不，我不是。"),L("I have lunch at twelve thirty.","我十二點半吃。")]),
+   I("9",[L("Let's take a rest.","休息一下。")]),
+   I("10",[L("I'm free today.","我今天有空。")]),
+   I("11",[L("I'll be busy tomorrow.","明天我會很忙。")]),
+   I("12",[L("Thank you for teaching me.","謝謝您教導我。"),L("Thank you for teaching us.","謝謝您教導我們。")])
+ ]},
+ {page:8,group:"生活會話",name:"Checklist 檢核表",desc:"十～十一月・1～12",accent:"#ff8a3d",intro:"這一頁只有紙本檢核表，沒有英文發音。",note:"請回到<strong>第 6、7 頁</strong>練習十～十一月生活會話；練習完成後，帶紙本手冊找老師在這一頁核章。",items:[]},
+ {page:9,group:"生活會話",name:"Dialogue 生活會話",desc:"十一～十二月・1～5",accent:"#20a779",intro:"週末活動的替換說法已拆成完整句子。",items:[
+   I("1",[L("How's it going?","你好嗎？"),L("I'm doing well.","我過得很好。"),L("Not bad.","還不錯。"),L("I don't feel well.","我過得不太好。"),L("Same as always.","和平常一樣。")]),
+   I("2",[L("Sorry, I don't know.","對不起，我不知道。"),L("Never mind.","別在意。")]),
+   I("3",[L("What are you going to do this weekend?","你這週末要去哪裡？"),L("I'm going to go mountain climbing.","我要去爬山。"),L("I'm going to visit relatives.","我要去拜訪親戚。"),L("I'm going to go shopping.","我要去逛街。")]),
+   I("4",[L("Sounds great.","聽起來好棒喔。")]),
+   I("5",[L("My mother is a housewife.","我媽媽是一個家庭主婦。")])
+ ]},
+ {page:10,group:"生活會話",name:"Dialogue 生活會話",desc:"十一～十二月・6～11",accent:"#20a779",intro:"文具替換字已拆成完整句子；電話號碼請換成自己的號碼口頭練習。",items:[
+   I("6",[L("Cheer up!","振作起來。")]),
+   I("7",[L("I promise.","我保證。")]),
+   I("8",[L("I study hard for the test.","我很認真讀書準備考試。")]),
+   I("9",[L("May I borrow your stapler?","我可以借你的釘書機嗎？"),L("May I borrow your color pen?","我可以借你的彩色筆嗎？"),L("May I borrow your notebook?","我可以借你的筆記本嗎？"),L("May I borrow your eraser?","我可以借你的橡皮擦嗎？"),L("May I borrow your ruler?","我可以借你的尺嗎？"),L("May I borrow your tape?","我可以借你的膠帶嗎？"),L("Sure. Here you go.","可以，拿去。")]),
+   I("10",[L("What's your phone number?","你的電話號碼幾號？"),L("It's ____.","是＿＿。（依實際情況）","It's.")]),
+   I("11",[L("I was brought up in a happy family.","我在快樂的家庭中長大。")])
+ ]},
+ {page:11,group:"生活會話",name:"Dialogue 生活會話",desc:"十二～一月・1～4",accent:"#7c5cff",intro:"日期和生日請換成自己的答案；月份與科目可以逐一播放。",items:[
+   I("1",[L("What's the date today?","今天是幾號？"),L("Today is ____.","今天（＿＿）。","Today is.")]),
+   I("2",[L("When is your birthday?","你的生日是什麼時候？"),L("My birthday is on ____ ____.","我的生日是＿＿月＿＿日。","My birthday is on.")]),
+   I("3",[L("January","一月"),L("February","二月"),L("March","三月"),L("April","四月"),L("May","五月"),L("June","六月"),L("July","七月"),L("August","八月"),L("September","九月"),L("October","十月"),L("November","十一月"),L("December","十二月")]),
+   I("4",[L("What's your favorite subject?","你最喜歡什麼科目？"),L("My favorite subject is art.","我最喜歡美術。"),L("My favorite subject is Chinese.","我最喜歡國語。"),L("My favorite subject is math.","我最喜歡數學。"),L("My favorite subject is English.","我最喜歡英語。"),L("My favorite subject is PE.","我最喜歡體育。"),L("My favorite subject is science.","我最喜歡自然。"),L("My favorite subject is music.","我最喜歡音樂。"),L("My favorite subject is social studies.","我最喜歡社會。"),L("My favorite subject is scout.","我最喜歡童軍。")])
+ ]},
+ {page:12,group:"主題英語",name:"Breakfast 早餐",desc:"主題英語・1～5",accent:"#ff8a3d",intro:"先聽早餐單字，再練習問答句子。",items:[
+   I("1",[L("hash brown","薯餅"),L("burger","漢堡"),L("boiled eggs","水煮蛋"),L("hot dog","熱狗")]),
+   I("2",[L("Chinese omelet","蛋餅"),L("fried noodles","炒麵")]),
+   I("3",[L("What do you want for breakfast?","你喜歡什麼早餐？"),L("I like to eat toast.","我喜歡吃吐司。")]),
+   I("4",[L("How to make a sandwich?","如何做三明治？"),L("cheese","起司"),L("corn","玉米"),L("ham","火腿"),L("dried pork floss","肉鬆")]),
+   I("5",[L("butter","奶油"),L("ketchup","番茄醬"),L("strawberry jam","草莓醬"),L("chocolate sauce","巧克力醬")])
+ ]},
+ {page:13,group:"主題英語",name:"Breakfast 早餐",desc:"主題英語・6～10",accent:"#ff8a3d",intro:"飲料和餐具替換字已拆開播放。",items:[
+   I("6",[L("I can cook fried eggs.","我會煎蛋。"),L("Step 1: Break eggs into pan.","首先把蛋打在鍋子裡。","Step one. Break eggs into pan.")]),
+   I("7",[L("milk tea","奶茶"),L("cocoa","可可"),L("apple juice","蘋果汁"),L("orange juice","柳橙汁"),L("grape juice","葡萄汁"),L("soybean milk","豆漿")]),
+   I("8",[L("Do you want some milk?","你想要來點牛奶嗎？")]),
+   I("9",[L("I want a cup of ice cocoa.","我想要一杯冰可可。"),L("I want a cup of hot cocoa.","我想要一杯熱可可。")]),
+   I("10",[L("plate","餐盤"),L("dish","餐盤"),L("cup","杯子"),L("knife","刀"),L("fork","叉子")])
+ ]},
+ {page:14,group:"主題英語",name:"Clothes 衣著",desc:"主題英語・1～5",accent:"#ff5d8f",intro:"先聽衣物、尺寸和顏色單字。",items:[
+   I("1",[L("T-shirt","T 恤"),L("dress","洋裝")]),
+   I("2",[L("pants","褲子"),L("skirt","裙子")]),
+   I("3",[L("shoes","鞋子"),L("socks","襪子"),L("hat","帽子"),L("coat","外套")]),
+   I("4",[L("small-sized (S)","小號尺寸","small-sized"),L("medium-sized (M)","中等尺寸","medium-sized"),L("large-sized (L)","大號尺寸","large-sized")]),
+   I("5",[L("I like red.","我喜歡紅色。"),L("I like yellow.","我喜歡黃色。"),L("I like orange.","我喜歡橘色。"),L("I like green.","我喜歡綠色。"),L("I like purple.","我喜歡紫色。"),L("I like black.","我喜歡黑色。"),L("I like white.","我喜歡白色。"),L("I like blue.","我喜歡藍色。"),L("I like pink.","我喜歡粉紅色。")])
+ ]},
+ {page:15,group:"主題英語",name:"Clothes 衣著",desc:"主題英語・6～10",accent:"#ff5d8f",intro:"買衣服時會用到的句子，替換說法已拆成完整句子。",items:[
+   I("6",[L("May I help you?","有什麼幫你嗎？"),L("I'm looking for a jacket.","我在找一件外套。")]),
+   I("7",[L("Can I try it on?","我可以試穿嗎？"),L("Where is the fitting room?","試衣間在哪裡？")]),
+   I("8",[L("Do you have it in a bigger size?","你有比較大的尺寸嗎？"),L("Do you have it in a smaller size?","你有比較小的尺寸嗎？")]),
+   I("9",[L("How much is the shirt?","這件襯衫多少錢？"),L("Is it on sale?","這有特價嗎？")]),
+   I("10",[L("I'll pay in cash.","我付現金。"),L("I'll pay by credit card.","我刷卡。")])
+ ]},
+ {page:16,group:"主題英語",name:"Christmas 聖誕節",desc:"主題英語・1～6",accent:"#20a779",intro:"先聽聖誕節單字，再練習句子。",items:[
+   I("1",[L("Christmas tree","聖誕樹"),L("Christmas light","聖誕燈")]),
+   I("2",[L("candy cane","拐杖糖"),L("gift","禮物"),L("gingerbread house","薑餅屋")]),
+   I("3",[L("jingle bell","鈴鐺響"),L("snowman","雪人"),L("star","星星"),L("Santa Claus","聖誕老人")]),
+   I("4",[L("Please hang the lights.","請掛上燈泡。")]),
+   I("5",[L("What do you want for Christmas?","你聖誕節想要甚麼禮物？")]),
+   I("6",[L("I will be visiting friends and family and sharing a Christmas meal.","我要去拜訪親友和他們分享聖誕大餐。")])
+ ]},
+ {page:17,group:"主題英語",name:"Zoo 動物園",desc:"主題英語・1～5",accent:"#1677c8",intro:"動物單字也可以回到手冊相關頁面一起練習。",items:[
+   I("1",[L("How to get to the Taipei zoo?","如何去台北市立動物園？"),L("You can get to the zoo by MRT.","你可以搭捷運去動物園。")]),
+   I("2",[L("I'd like to buy two student tickets.","我要買二張學生票。"),L("How much are the tickets?","多少錢？"),L("They're NT 60 dollars.","台幣 60 元。","They are sixty New Taiwan dollars.")]),
+   I("3",[L("I like tigers and elephants.","我喜歡老虎和大象。")]),
+   I("4",[L("What animals do you see?","你看到什麼動物？"),L("koala","無尾熊"),L("panda","貓熊"),L("bird","鳥")]),
+   I("5",[L("Where is the Penguin House?","請問企鵝館在哪裡？")])
+ ]}
+];
+
+const home=document.getElementById('home');
+const reader=document.getElementById('reader');
+const itemsEl=document.getElementById('items');
+let currentIndex=0;
+let slow=false;
+let queue=[];
+let playingAll=false;
+let currentLineEl=null;
+
+function el(tag,className,text){
+  const node=document.createElement(tag);
+  if(className)node.className=className;
+  if(text!==undefined)node.textContent=text;
+  return node;
+}
+function renderHome(){
+  home.innerHTML='';
+  const groups=[...new Set(PAGES.map(p=>p.group))];
+  groups.forEach(group=>{
+    home.appendChild(el('h2','section-title',group));
+    const grid=el('div','page-grid');
+    PAGES.filter(p=>p.group===group).forEach(p=>{
+      const btn=el('button','page-card');
+      btn.type='button';
+      btn.style.setProperty('--accent',p.accent);
+      btn.append(el('div','page-no','第 '+p.page+' 頁'),el('div','page-name',p.name),el('div','page-desc',p.desc));
+      btn.addEventListener('click',()=>openPage(PAGES.indexOf(p)));
+      grid.appendChild(btn);
+    });
+    home.appendChild(grid);
+  });
+}
+function openPage(index){
+  stopSpeech();
+  currentIndex=Math.max(0,Math.min(PAGES.length-1,index));
+  const p=PAGES[currentIndex];
+  home.classList.add('hidden');
+  reader.classList.remove('hidden');
+  document.getElementById('pageKicker').textContent='手冊第 '+p.page+' 頁・'+p.group;
+  document.getElementById('pageTitle').textContent=p.name;
+  document.getElementById('pageIntro').textContent=p.desc+'。'+p.intro;
+  document.getElementById('prevBtn').disabled=currentIndex===0;
+  document.getElementById('nextBtn').disabled=currentIndex===PAGES.length-1;
+  document.getElementById('prevBtn').style.opacity=currentIndex===0?.45:1;
+  document.getElementById('nextBtn').style.opacity=currentIndex===PAGES.length-1?.45:1;
+  itemsEl.innerHTML='';
+  if(p.note){
+    const note=el('div','note');
+    note.innerHTML=p.note;
+    itemsEl.appendChild(note);
+  }
+  p.items.forEach(item=>{
+    const card=el('article','item');
+    card.style.setProperty('--accent',p.accent);
+    const title=el('div','item-title');
+    const isNumber=/^\d+$/.test(item.title);
+    title.append(el('span','num',isNumber?item.title:'★'),el('h3','',isNumber?'第 '+item.title+' 項':item.title));
+    card.appendChild(title);
+    const lines=el('div','lines');
+    item.lines.forEach(line=>{
+      const row=el('div','line');
+      const text=el('div');
+      text.append(el('div','en',line.en),el('div','zh',line.zh));
+      const play=el('button','play','▶');
+      play.type='button';
+      play.setAttribute('aria-label','播放 '+line.en);
+      play.addEventListener('click',()=>speakOne(line,row));
+      row.append(text,play);
+      lines.appendChild(row);
+    });
+    card.appendChild(lines);
+    itemsEl.appendChild(card);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function englishVoice(){
+  const voices=window.speechSynthesis?speechSynthesis.getVoices():[];
+  const english=voices.filter(v=>/^en[-_]/i.test(v.lang));
+  const femaleNames=[
+    'samantha','aria','jenny','zira','google us english','karen','moira','tessa','fiona',
+    'allison','ava','susan','catherine','serena','kate','hazel','heera','veena','lekha'
+  ];
+  const score=voice=>{
+    const name=(voice.name||'').toLowerCase();
+    let value=0;
+    if(/^en[-_]US$/i.test(voice.lang))value+=40;
+    const femaleIndex=femaleNames.findIndex(n=>name.includes(n));
+    if(femaleIndex>=0)value+=100-femaleIndex;
+    if(/female|woman/.test(name))value+=90;
+    if(/male|man|david|daniel|alex|fred|george|james|mark|paul|richard/.test(name))value-=120;
+    if(voice.default)value+=2;
+    return value;
+  };
+  return english.sort((a,b)=>score(b)-score(a))[0]||null;
+}
+function makeUtterance(text){
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';
+  u.rate=slow?0.62:0.88;
+  u.pitch=1;
+  const voice=englishVoice();
+  if(voice)u.voice=voice;
+  return u;
+}
+function setPlayingUI(on){
+  document.getElementById('playAllBtn').classList.toggle('hidden',on);
+  document.getElementById('stopBtn').classList.toggle('hidden',!on);
+}
+function clearHighlight(){
+  if(currentLineEl)currentLineEl.classList.remove('playing');
+  currentLineEl=null;
+}
+function speakOne(line,row){
+  if(!('speechSynthesis' in window)){alert('這個瀏覽器不支援語音播放，請改用 Chrome、Edge 或 Safari 開啟。');return;}
+  stopSpeech();
+  currentLineEl=row;
+  row.classList.add('playing');
+  const u=makeUtterance(line.say);
+  u.onend=u.onerror=()=>{clearHighlight();setPlayingUI(false);};
+  setPlayingUI(true);
+  speechSynthesis.speak(u);
+}
+function playAll(){
+  if(!('speechSynthesis' in window)){alert('這個瀏覽器不支援語音播放，請改用 Chrome、Edge 或 Safari 開啟。');return;}
+  stopSpeech();
+  const p=PAGES[currentIndex];
+  queue=[];
+  const rows=[...itemsEl.querySelectorAll('.line')];
+  let rowIndex=0;
+  p.items.forEach(item=>item.lines.forEach(line=>queue.push({line,row:rows[rowIndex++]})));
+  if(!queue.length)return;
+  playingAll=true;
+  setPlayingUI(true);
+  nextInQueue();
+}
+function nextInQueue(){
+  if(!playingAll||!queue.length){playingAll=false;clearHighlight();setPlayingUI(false);return;}
+  const next=queue.shift();
+  clearHighlight();
+  currentLineEl=next.row;
+  next.row.classList.add('playing');
+  next.row.scrollIntoView({behavior:'smooth',block:'center'});
+  const u=makeUtterance(next.line.say);
+  u.onend=()=>setTimeout(nextInQueue,slow?420:260);
+  u.onerror=()=>{playingAll=false;clearHighlight();setPlayingUI(false);};
+  speechSynthesis.speak(u);
+}
+function stopSpeech(){
+  playingAll=false;
+  queue=[];
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  clearHighlight();
+  setPlayingUI(false);
+}
+function setSlow(value){
+  slow=value;
+  document.getElementById('normalBtn').setAttribute('aria-pressed',String(!slow));
+  document.getElementById('slowBtn').setAttribute('aria-pressed',String(slow));
+}
+document.getElementById('backBtn').addEventListener('click',()=>{
+  stopSpeech();reader.classList.add('hidden');home.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('prevBtn').addEventListener('click',()=>openPage(currentIndex-1));
+document.getElementById('nextBtn').addEventListener('click',()=>openPage(currentIndex+1));
+document.getElementById('playAllBtn').addEventListener('click',playAll);
+document.getElementById('stopBtn').addEventListener('click',stopSpeech);
+document.getElementById('normalBtn').addEventListener('click',()=>setSlow(false));
+document.getElementById('slowBtn').addEventListener('click',()=>setSlow(true));
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+renderHome();
+</script>
+</body>
+</html>
