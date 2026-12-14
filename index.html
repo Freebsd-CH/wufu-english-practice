@@ -136,6 +136,7 @@
   .page-head p,.zh{color:#334e68;font-weight:700}
   .note{color:#243b53}
   footer{color:#334e68}
+  .designer-credit{margin-top:4px;color:#102a43;font-weight:900}
   .school{background:linear-gradient(90deg,#d9046c,#e85d04);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
   .subtitle{color:#5c3d00}
   .kicker{color:#b00057}
@@ -185,7 +186,10 @@
     </nav>
   </main>
 
-  <footer>練習完成後，請帶紙本英語手冊找老師認證核章。</footer>
+  <footer>
+    <div>練習完成後，請帶紙本英語手冊找老師認證核章。</div>
+    <div class="designer-credit" id="designerCredit">設計者：CHEN FreeBSD</div>
+  </footer>
 </div>
 
 <script>
@@ -345,6 +349,7 @@ function openPage(index){
   const p=PAGES[currentIndex];
   home.classList.add('hidden');
   reader.classList.remove('hidden');
+  document.getElementById('designerCredit').classList.add('hidden');
   document.getElementById('pageKicker').textContent='手冊第 '+p.page+' 頁・'+p.group;
   document.getElementById('pageTitle').textContent=p.name;
   document.getElementById('pageIntro').textContent=p.desc+'。'+p.intro;
@@ -471,7 +476,7 @@ function setSpeed(value){
   document.getElementById('normalBtn').setAttribute('aria-pressed',String(speed==='normal'));
 }
 document.getElementById('backBtn').addEventListener('click',()=>{
-  stopSpeech();reader.classList.add('hidden');home.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
+  stopSpeech();reader.classList.add('hidden');home.classList.remove('hidden');document.getElementById('designerCredit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
 });
 document.getElementById('prevBtn').addEventListener('click',()=>openPage(currentIndex-1));
 document.getElementById('nextBtn').addEventListener('click',()=>openPage(currentIndex+1));
