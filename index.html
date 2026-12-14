@@ -165,8 +165,9 @@
       <div class="toolbar-row">
         <button class="nav-btn" id="backBtn" type="button">← 選頁面</button>
         <div class="speed" aria-label="播放速度">
-          <button class="speed-btn" id="normalBtn" type="button" aria-pressed="true">正常速度</button>
           <button class="speed-btn" id="slowBtn" type="button" aria-pressed="false">慢速跟讀</button>
+          <button class="speed-btn" id="mediumBtn" type="button" aria-pressed="true">中等偏慢</button>
+          <button class="speed-btn" id="normalBtn" type="button" aria-pressed="false">正常速度</button>
         </div>
         <button class="action-btn primary" id="playAllBtn" type="button">▶ 播放整頁</button>
         <button class="action-btn stop hidden" id="stopBtn" type="button">■ 停止</button>
@@ -302,7 +303,8 @@ const home=document.getElementById('home');
 const reader=document.getElementById('reader');
 const itemsEl=document.getElementById('items');
 let currentIndex=0;
-let slow=false;
+let speed='medium';
+const SPEECH_RATES={slow:0.55,medium:0.72,normal:0.88};
 let queue=[];
 let playingAll=false;
 let currentLineEl=null;
@@ -396,7 +398,7 @@ function englishVoice(){
 function makeUtterance(text){
   const u=new SpeechSynthesisUtterance(text);
   u.lang='en-US';
-  u.rate=slow?0.62:0.88;
+  u.rate=SPEECH_RATES[speed];
   u.pitch=1;
   const voice=englishVoice();
   if(voice)u.voice=voice;
@@ -441,7 +443,7 @@ function nextInQueue(){
   next.row.classList.add('playing');
   next.row.scrollIntoView({behavior:'smooth',block:'center'});
   const u=makeUtterance(next.line.say);
-  u.onend=()=>setTimeout(nextInQueue,slow?420:260);
+  u.onend=()=>setTimeout(nextInQueue,speed==='slow'?520:speed==='medium'?400:260);
   u.onerror=()=>{playingAll=false;clearHighlight();setPlayingUI(false);};
   speechSynthesis.speak(u);
 }
@@ -452,10 +454,11 @@ function stopSpeech(){
   clearHighlight();
   setPlayingUI(false);
 }
-function setSlow(value){
-  slow=value;
-  document.getElementById('normalBtn').setAttribute('aria-pressed',String(!slow));
-  document.getElementById('slowBtn').setAttribute('aria-pressed',String(slow));
+function setSpeed(value){
+  speed=value;
+  document.getElementById('slowBtn').setAttribute('aria-pressed',String(speed==='slow'));
+  document.getElementById('mediumBtn').setAttribute('aria-pressed',String(speed==='medium'));
+  document.getElementById('normalBtn').setAttribute('aria-pressed',String(speed==='normal'));
 }
 document.getElementById('backBtn').addEventListener('click',()=>{
   stopSpeech();reader.classList.add('hidden');home.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
@@ -464,8 +467,9 @@ document.getElementById('prevBtn').addEventListener('click',()=>openPage(current
 document.getElementById('nextBtn').addEventListener('click',()=>openPage(currentIndex+1));
 document.getElementById('playAllBtn').addEventListener('click',playAll);
 document.getElementById('stopBtn').addEventListener('click',stopSpeech);
-document.getElementById('normalBtn').addEventListener('click',()=>setSlow(false));
-document.getElementById('slowBtn').addEventListener('click',()=>setSlow(true));
+document.getElementById('slowBtn').addEventListener('click',()=>setSpeed('slow'));
+document.getElementById('mediumBtn').addEventListener('click',()=>setSpeed('medium'));
+document.getElementById('normalBtn').addEventListener('click',()=>setSpeed('normal'));
 if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
 renderHome();
 </script>
