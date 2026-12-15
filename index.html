@@ -145,6 +145,55 @@
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;max-width:min(92vw,560px);
     background:#102a43;color:#fff;font-weight:800;line-height:1.55;border-radius:18px;padding:14px 18px;
     box-shadow:0 16px 36px rgba(16,42,67,.32);text-align:center}
+
+  /* 六年級闖關試玩版 */
+  .game-banner{margin:8px 0 18px;padding:24px;border:4px solid #fff;border-radius:32px;color:#102a43;
+    background:linear-gradient(135deg,#ffd166,#ffe5ef 48%,#dff6ff);box-shadow:0 18px 40px rgba(217,4,108,.26);outline:4px solid rgba(255,255,255,.9);
+    display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .game-banner h2{margin:0 0 6px;font-size:clamp(1.7rem,5vw,2.6rem)}
+  .game-banner p{margin:0;font-weight:800;color:#334e68;line-height:1.6}
+  .game-start{border:0;border-radius:999px;padding:16px 28px;background:linear-gradient(90deg,#d9046c,#e85d04);
+    color:#fff;font-size:1.35rem;font-weight:1000;box-shadow:0 12px 26px rgba(217,4,108,.38);animation:gamePulse 1.8s ease-in-out infinite}
+  @keyframes gamePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  .game-shell{background:rgba(255,255,255,.94);border:4px solid #fff;border-radius:32px;box-shadow:var(--shadow);padding:22px}
+  .game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .game-title{font-size:clamp(1.8rem,5vw,3rem);font-weight:1000;margin:0}
+  .game-sub{font-weight:800;color:#334e68;line-height:1.65}
+  .level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+  .level-card{border:3px solid #fff;border-radius:28px;padding:22px;text-align:left;color:#102a43;min-height:210px;
+    box-shadow:0 14px 30px rgba(23,50,79,.14);background:linear-gradient(145deg,#fff,#ffe5ef)}
+  .level-card:nth-child(2){background:linear-gradient(145deg,#fff,#fff3bf)}
+  .level-card:nth-child(3){background:linear-gradient(145deg,#fff,#dff6ff)}
+  .level-card:disabled{opacity:.55;cursor:not-allowed}
+  .level-no{font-weight:1000;color:#b00057;letter-spacing:.08em}
+  .level-name{font-size:1.55rem;font-weight:1000;line-height:1.3;margin:10px 0}
+  .level-stars{font-size:1.7rem;letter-spacing:.12em;color:#f59e0b}
+  .progress-wrap{height:18px;background:#e6eef6;border-radius:999px;overflow:hidden;margin:14px 0 20px}
+  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,#d9046c,#ff9f1c,#ffd166);transition:width .3s ease}
+  .question-card{background:linear-gradient(145deg,#fff,#fff8e8);border:3px solid #fff;border-radius:30px;
+    box-shadow:0 14px 32px rgba(23,50,79,.13);padding:24px}
+  .question-type{display:inline-block;background:#fff3bf;color:#7a4b00;border-radius:999px;padding:6px 14px;font-weight:1000}
+  .question-text{font-size:clamp(1.6rem,5vw,2.6rem);font-weight:1000;line-height:1.35;margin:18px 0}
+  .listen-btn{border:0;border-radius:999px;padding:15px 26px;background:linear-gradient(90deg,#118ab2,#7c5cff);
+    color:#fff;font-size:1.2rem;font-weight:1000;box-shadow:0 10px 24px rgba(124,92,255,.28)}
+  .option-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+  .option-btn{border:3px solid #bde0fe;background:#fff;border-radius:22px;padding:18px;text-align:left;
+    font-size:1.25rem;font-weight:900;line-height:1.4;color:#102a43;min-height:76px}
+  .option-btn.correct{background:#dcfce7;border-color:#22c55e}
+  .option-btn.wrong{background:#ffe4e6;border-color:#f43f5e}
+  .option-btn:disabled{opacity:1;cursor:default}
+  .feedback{margin-top:20px;border-radius:22px;padding:18px;font-size:1.15rem;font-weight:900;line-height:1.65}
+  .feedback.good{background:#dcfce7;color:#14532d}.feedback.bad{background:#fff1f2;color:#881337}
+  .game-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+  .token-bank,.token-answer{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;min-height:58px}
+  .token-answer{background:#fff;border:3px dashed #ffb703;border-radius:20px;padding:12px}
+  .token-btn{border:0;border-radius:999px;padding:12px 18px;background:#102a43;color:#fff;font-size:1.15rem;font-weight:900}
+  .token-btn:disabled{opacity:.28}
+  .result-stars{font-size:clamp(3rem,12vw,6rem);letter-spacing:.12em;color:#f59e0b;text-align:center;margin:8px 0}
+  .review-list{display:grid;gap:10px;margin-top:16px}
+  .review-item{background:#fff;border-radius:18px;padding:14px 16px;font-weight:800;line-height:1.55}
+  @media (max-width:640px){.game-shell,.question-card{padding:17px}.option-grid{grid-template-columns:1fr}
+    .game-start{width:100%}.level-card{min-height:180px}}
   @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
   @media (max-width:640px){
     .wrap{padding:12px 12px 34px}.page-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
@@ -164,6 +213,7 @@
     <p class="hint">翻開紙本手冊，選擇同一頁，點播放按鈕聽單字或句子。先跟著唸熟，再帶手冊找老師認證。</p>
   </header>
 
+  <div id="gameBannerSlot"></div>
   <main id="home" aria-label="選擇手冊頁面"></main>
 
   <main id="reader" class="hidden" aria-label="手冊頁面發音練習">
@@ -189,6 +239,11 @@
       <button class="nav-btn" id="prevBtn" type="button">← 上一頁</button>
       <button class="nav-btn" id="nextBtn" type="button">下一頁 →</button>
     </nav>
+  </main>
+
+
+  <main id="game" class="hidden" aria-label="六年級英語闖關試玩">
+    <section class="game-shell" id="gameShell"></section>
   </main>
 
   <div class="toast hidden" id="toast" role="alert"></div>
@@ -253,6 +308,7 @@ function openPage(index){
   currentIndex=Math.max(0,Math.min(PAGES.length-1,index));
   const p=PAGES[currentIndex];
   home.classList.add('hidden');
+  document.getElementById('game').classList.add('hidden');document.getElementById('gameBannerSlot').classList.add('hidden');
   reader.classList.remove('hidden');
   document.getElementById('designerCredit').classList.add('hidden');
   document.getElementById('pageKicker').textContent='手冊第 '+p.page+' 頁・'+p.group;
@@ -381,7 +437,7 @@ function setSpeed(value){
   document.getElementById('normalBtn').setAttribute('aria-pressed',String(speed==='normal'));
 }
 document.getElementById('backBtn').addEventListener('click',()=>{
-  stopSpeech();reader.classList.add('hidden');home.classList.remove('hidden');document.getElementById('designerCredit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
+  stopSpeech();reader.classList.add('hidden');document.getElementById('game').classList.add('hidden');document.getElementById('gameBannerSlot').classList.remove('hidden');home.classList.remove('hidden');renderHome();document.getElementById('designerCredit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
 });
 document.getElementById('prevBtn').addEventListener('click',()=>openPage(currentIndex-1));
 document.getElementById('nextBtn').addEventListener('click',()=>openPage(currentIndex+1));
@@ -390,6 +446,319 @@ document.getElementById('stopBtn').addEventListener('click',stopSpeech);
 document.getElementById('slowBtn').addEventListener('click',()=>setSpeed('slow'));
 document.getElementById('mediumBtn').addEventListener('click',()=>setSpeed('medium'));
 document.getElementById('normalBtn').addEventListener('click',()=>setSpeed('normal'));
+
+// ===== 六年級闖關試玩版（不登入、不記錄姓名、進度只存在本裝置）=====
+const GAME_LEVELS=[
+  {id:'words',name:'單字補給站',desc:'國家・疾病・食物',pages:[3],icon:'🍔'},
+  {id:'dialogue-sep-oct',name:'生活會話大冒險',desc:'九～十月・第 4～5 頁',pages:[4,5],icon:'💬'},
+  {id:'breakfast',name:'Breakfast 早餐闖關',desc:'主題英語・第 11～12 頁',pages:[11,12],icon:'🍳'}
+];
+const GAME_KEY='wufuGrade6GameTrialV1';
+let gameState=loadGameState();
+let gameRun=null;
+
+function loadGameState(){
+  try{
+    const raw=localStorage.getItem(GAME_KEY);
+    if(raw){const parsed=JSON.parse(raw);return {unlocked:parsed.unlocked||1,stars:parsed.stars||{}};}
+  }catch(e){}
+  return {unlocked:1,stars:{}};
+}
+function saveGameState(){try{localStorage.setItem(GAME_KEY,JSON.stringify(gameState));}catch(e){}}
+function shuffle(list){
+  const a=[...list];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function gamePool(level){
+  const seenEn=new Set(),seenZh=new Set(),pool=[];
+  PAGES.filter(p=>level.pages.includes(p.page)).forEach(p=>p.items.forEach(item=>item.lines.forEach(line=>{
+    const enKey=line.en.toLowerCase(),zhKey=line.zh.replace(/[（(].*?[）)]/g,'').trim();
+    if(line.en.includes('____')||line.en.length>58||seenEn.has(enKey)||seenZh.has(zhKey)||!AUDIO_CLIPS[line.say])return;
+    seenEn.add(enKey);seenZh.add(zhKey);pool.push(line);
+  })));
+  return pool;
+}
+function sentenceWords(en){return en.replace(/[?.!,]/g,'').split(/\s+/).filter(Boolean);}
+function canMissing(line){
+  const stop=new Set(['this','that','what','where','when','with','from','your','have','will','want','like','some','into','there','their','about']);
+  return sentenceWords(line.en).some(w=>w.replace(/[^A-Za-z]/g,'').length>=4&&!stop.has(w.toLowerCase().replace(/[^a-z]/g,'')));
+}
+function canReorder(line){const n=sentenceWords(line.en).length;return n>=4&&n<=8;}
+function choiceOptions(line,pool,field){
+  const correct=line[field];
+  const distractors=shuffle(pool.filter(x=>x[field]!==correct)).map(x=>x[field]);
+  const unique=[...new Set(distractors)].slice(0,3);
+  return shuffle([correct,...unique]);
+}
+function makeQuestion(type,line,pool){
+  if(type==='missing'&&!canMissing(line))type='zhEn';
+  if(type==='reorder'&&!canReorder(line))type='listenEn';
+  const q={type,line,isRetry:false,answered:false};
+  if(type==='listenEn'){q.prompt='聽一聽，選出你聽到的英文';q.options=choiceOptions(line,pool,'en');q.answer=line.en;}
+  if(type==='listenZh'){q.prompt='聽一聽，這句話是什麼意思？';q.options=choiceOptions(line,pool,'zh');q.answer=line.zh;}
+  if(type==='zhEn'){q.prompt='「'+line.zh+'」的英文是哪一個？';q.options=choiceOptions(line,pool,'en');q.answer=line.en;}
+  if(type==='missing'){
+    const stop=new Set(['this','that','what','where','when','with','from','your','have','will','want','like','some','into','there','their','about']);
+    const candidates=sentenceWords(line.en).filter(w=>w.replace(/[^A-Za-z]/g,'').length>=4&&!stop.has(w.toLowerCase().replace(/[^a-z]/g,'')));
+    q.answer=shuffle(candidates)[0].replace(/[^A-Za-z']/g,'');
+    q.prompt=line.en.replace(new RegExp('\\b'+q.answer+'\\b','i'),'____');
+    const words=[];
+    pool.forEach(x=>sentenceWords(x.en).forEach(w=>{const clean=w.replace(/[^A-Za-z']/g,'');if(clean.length>=4&&clean.toLowerCase()!==q.answer.toLowerCase())words.push(clean);}));
+    q.options=shuffle([q.answer,...shuffle([...new Set(words)]).slice(0,3)]);
+  }
+  if(type==='reorder'){
+    q.answer=sentenceWords(line.en).join(' ');
+    q.tokens=shuffle(sentenceWords(line.en));
+    if(q.tokens.join(' ')===q.answer)q.tokens.reverse();
+    q.prompt='把單字排成正確的句子';
+  }
+  return q;
+}
+function buildQuestions(level,levelIndex){
+  const pool=gamePool(level);
+  const patterns=levelIndex===0
+    ?['listenEn','listenZh','zhEn','listenEn','zhEn','listenZh','listenEn','zhEn','listenEn','listenZh']
+    :['listenEn','listenZh','zhEn','missing','reorder','listenEn','zhEn','missing','listenZh','reorder'];
+  const shuffled=shuffle(pool);
+  const used=new Set();
+  return patterns.map(type=>{
+    let line=shuffled.find(x=>!used.has(x.en)&&((type!=='missing'||canMissing(x))&&(type!=='reorder'||canReorder(x))));
+    if(!line)line=shuffled.find(x=>!used.has(x.en))||shuffled[0];
+    used.add(line.en);
+    return makeQuestion(type,line,pool);
+  });
+}
+function totalStars(){return GAME_LEVELS.reduce((sum,l)=>sum+(gameState.stars[l.id]||0),0);}
+function renderGameBanner(){
+  const slot=document.getElementById('gameBannerSlot');slot.innerHTML='';slot.classList.remove('hidden');
+  const banner=el('section','game-banner');
+  const text=el('div');
+  text.append(el('h2','','🎮 六年級英語闖關（試玩版）'),
+    el('p','','聽音選字、句子重組、缺字挑戰；答對 8 題過關，集星星解鎖下一關。目前共 '+totalStars()+' / 9 顆星。'));
+  const btn=el('button','game-start','開始闖關 →');btn.type='button';
+  btn.addEventListener('click',openGameHome);
+  banner.append(text,btn);
+  slot.appendChild(banner);
+}
+const originalRenderHome=renderHome;
+renderHome=function(){originalRenderHome();renderGameBanner();};
+
+function showGame(){
+  stopSpeech();home.classList.add('hidden');reader.classList.add('hidden');document.getElementById('gameBannerSlot').classList.add('hidden');
+  document.getElementById('game').classList.remove('hidden');
+  document.getElementById('designerCredit').classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function gameBackHome(){
+  stopSpeech();document.getElementById('game').classList.add('hidden');document.getElementById('gameBannerSlot').classList.remove('hidden');home.classList.remove('hidden');
+  document.getElementById('designerCredit').classList.remove('hidden');renderHome();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function gameSpeedControls(){
+  const wrap=el('div','speed');wrap.setAttribute('aria-label','闖關播放速度');
+  [['slow','慢速跟讀'],['medium','中等偏慢'],['normal','正常速度']].forEach(([value,label])=>{
+    const b=el('button','speed-btn',label);b.type='button';b.dataset.speed=value;
+    b.setAttribute('aria-pressed',String(speed===value));
+    b.addEventListener('click',()=>{setSpeed(value);wrap.querySelectorAll('.speed-btn').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.speed===value)));});
+    wrap.appendChild(b);
+  });
+  return wrap;
+}
+function openGameHome(){
+  showGame();
+  const shell=document.getElementById('gameShell');shell.innerHTML='';
+  const top=el('div','game-top');
+  const back=el('button','nav-btn','← 回首頁');back.type='button';back.addEventListener('click',gameBackHome);
+  top.append(back,gameSpeedControls());
+  shell.append(top,el('h2','game-title','🎮 六年級英語闖關'),
+    el('p','game-sub','試玩版共 3 關，每關 10 題。第一次答對至少 8 題就能過關；答錯的題目會再出現一次，幫你記住。進度只存在這台裝置，不用登入。'));
+  const grid=el('div','level-grid');
+  GAME_LEVELS.forEach((level,index)=>{
+    const unlocked=index<gameState.unlocked;
+    const stars=gameState.stars[level.id]||0;
+    const card=el('button','level-card');card.type='button';card.disabled=!unlocked;
+    card.append(el('div','level-no','第 '+(index+1)+' 關 '+(unlocked?'':'・🔒 尚未解鎖')),
+      el('div','level-name',level.icon+' '+level.name),
+      el('div','game-sub',level.desc),
+      el('div','level-stars','★'.repeat(stars)+'☆'.repeat(3-stars)));
+    card.addEventListener('click',()=>startGameLevel(index));
+    grid.appendChild(card);
+  });
+  shell.appendChild(grid);
+  const actions=el('div','game-actions');
+  const reset=el('button','nav-btn','清除闖關進度');reset.type='button';
+  reset.addEventListener('click',()=>{gameState={unlocked:1,stars:{}};saveGameState();openGameHome();showToast('闖關進度已清除，可以重新挑戰。');});
+  actions.appendChild(reset);shell.appendChild(actions);
+}
+function startGameLevel(index){
+  const level=GAME_LEVELS[index];
+  gameRun={level,index,questions:buildQuestions(level,index),position:0,firstCorrect:0,wrongLines:[]};
+  showGame();renderQuestion(true);
+}
+
+let gameAudioContext=null;
+let gameFeedbackTimer=null;
+function playGameEffect(correct){
+  try{
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContextClass)return;
+    if(!gameAudioContext)gameAudioContext=new AudioContextClass();
+    if(gameAudioContext.state==='suspended')gameAudioContext.resume();
+    const ctx=gameAudioContext;
+    const notes=correct?[659.25,783.99,1046.5]:[220,174.61];
+    notes.forEach((frequency,index)=>{
+      const oscillator=ctx.createOscillator();
+      const gain=ctx.createGain();
+      const start=ctx.currentTime+index*(correct?0.11:0.16);
+      const duration=correct?0.22:0.28;
+      oscillator.type=correct?'sine':'triangle';
+      oscillator.frequency.setValueAtTime(frequency,start);
+      gain.gain.setValueAtTime(0.0001,start);
+      gain.gain.exponentialRampToValueAtTime(correct?0.18:0.14,start+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+      oscillator.connect(gain);gain.connect(ctx.destination);
+      oscillator.start(start);oscillator.stop(start+duration+0.02);
+    });
+  }catch(e){}
+}
+
+function playGameLine(line){
+  stopSpeech();
+  startClip(line,document.createElement('div'),ok=>{
+    if(!ok)showToast('聲音播放失敗，請確認裝置沒有靜音，再點一次播放。');
+  });
+}
+function typeLabel(type){
+  return {listenEn:'👂 聽力挑戰',listenZh:'👂 聽力理解',zhEn:'💡 中英配對',missing:'🧩 缺字挑戰',reorder:'🧩 句子重組'}[type]||'闖關題目';
+}
+function renderQuestion(autoPlay){
+  const shell=document.getElementById('gameShell');shell.innerHTML='';
+  const q=gameRun.questions[gameRun.position];
+  const top=el('div','game-top');
+  const back=el('button','nav-btn','← 選關卡');back.type='button';back.addEventListener('click',openGameHome);
+  top.append(back,gameSpeedControls());
+  const progressWrap=el('div','progress-wrap');const bar=el('div','progress-bar');
+  bar.style.width=Math.round(gameRun.position/gameRun.questions.length*100)+'%';progressWrap.appendChild(bar);
+  const card=el('section','question-card');
+  card.append(el('span','question-type',typeLabel(q.type)+(q.isRetry?'・再挑戰一次':'')),
+    el('div','question-text',q.prompt));
+  if(q.type==='listenEn'||q.type==='listenZh'||q.type==='missing'||q.type==='reorder'){
+    const listen=el('button','listen-btn','🔊 播放發音');listen.type='button';
+    listen.addEventListener('click',()=>playGameLine(q.line));card.appendChild(listen);
+  }
+  const feedback=el('div','feedback hidden');
+  const actions=el('div','game-actions');
+  const next=el('button','game-start','下一題 →');next.type='button';next.classList.add('hidden');
+  next.addEventListener('click',()=>{
+    clearTimeout(gameFeedbackTimer);stopSpeech();gameRun.position++;
+    if(gameRun.position>=gameRun.questions.length)renderGameResult();else renderQuestion(true);
+  });
+  actions.appendChild(next);
+
+  function finishAnswer(correct,chosenButtons){
+    if(q.answered)return;q.answered=true;
+    if(!q.isRetry&&correct)gameRun.firstCorrect++;
+    if(!correct&&!q.isRetry){
+      gameRun.wrongLines.push(q.line);
+      const retry=makeQuestion(q.type,q.line,gamePool(gameRun.level));retry.isRetry=true;
+      gameRun.questions.push(retry);
+    }
+    feedback.className='feedback '+(correct?'good':'bad');
+    feedback.textContent=correct
+      ?'🎉 答對了！'+q.line.en+'（'+q.line.zh+'）跟著唸一次吧。'
+      :'再聽一次記住它：'+q.line.en+'（'+q.line.zh+'）這題等一下會再出現。';
+    next.textContent=gameRun.position===gameRun.questions.length-1?'看闖關結果 →':'下一題 →';
+    next.classList.remove('hidden');
+    playGameEffect(correct);
+    clearTimeout(gameFeedbackTimer);
+    gameFeedbackTimer=setTimeout(()=>playGameLine(q.line),correct?520:620);
+  }
+
+  if(q.type==='reorder'){
+    const answerBox=el('div','token-answer');const bank=el('div','token-bank');
+    const selected=[];
+    q.tokens.forEach(token=>{
+      const b=el('button','token-btn',token);b.type='button';
+      b.addEventListener('click',()=>{
+        if(q.answered||b.disabled)return;b.disabled=true;selected.push(token);
+        const chosen=el('button','token-btn',token);chosen.type='button';
+        chosen.addEventListener('click',()=>{
+          if(q.answered)return;
+          const at=selected.indexOf(token);if(at>=0)selected.splice(at,1);
+          b.disabled=false;chosen.remove();
+        });
+        answerBox.appendChild(chosen);
+      });
+      bank.appendChild(b);
+    });
+    const check=el('button','listen-btn','檢查答案');check.type='button';
+    check.addEventListener('click',()=>{
+      if(selected.length!==q.tokens.length){showToast('請先把所有單字都排進句子裡。');return;}
+      const correct=selected.join(' ').toLowerCase()===q.answer.toLowerCase();
+      check.disabled=true;finishAnswer(correct);
+    });
+    card.append(answerBox,bank,check);
+  }else{
+    const grid=el('div','option-grid');
+    q.options.forEach(option=>{
+      const b=el('button','option-btn',option);b.type='button';
+      b.addEventListener('click',()=>{
+        if(q.answered)return;
+        const correct=option===q.answer;
+        grid.querySelectorAll('.option-btn').forEach(x=>{
+          x.disabled=true;
+          if(x.textContent===q.answer)x.classList.add('correct');
+          else if(x===b&&!correct)x.classList.add('wrong');
+        });
+        finishAnswer(correct);
+      });
+      grid.appendChild(b);
+    });
+    card.appendChild(grid);
+  }
+  card.append(feedback,actions);
+  shell.append(top,el('h2','game-title',gameRun.level.icon+' '+gameRun.level.name),
+    el('p','game-sub','第 '+(gameRun.position+1)+' / '+gameRun.questions.length+' 題・第一次答對 '+gameRun.firstCorrect+' 題'),
+    progressWrap,card);
+  if(autoPlay&&(q.type==='listenEn'||q.type==='listenZh'))setTimeout(()=>playGameLine(q.line),250);
+}
+function renderGameResult(){
+  stopSpeech();
+  const score=gameRun.firstCorrect;
+  const passed=score>=8;
+  const stars=score>=10?3:score===9?2:score===8?1:0;
+  if(passed){
+    gameState.stars[gameRun.level.id]=Math.max(gameState.stars[gameRun.level.id]||0,stars);
+    gameState.unlocked=Math.max(gameState.unlocked,Math.min(GAME_LEVELS.length,gameRun.index+2));
+    saveGameState();
+  }
+  const shell=document.getElementById('gameShell');shell.innerHTML='';
+  shell.append(el('h2','game-title',passed?'🏆 闖關成功！':'💪 差一點點，再挑戰一次！'),
+    el('div','result-stars','★'.repeat(stars)+'☆'.repeat(3-stars)),
+    el('p','game-sub','第一次答對 '+score+' / 10 題。'+(passed?'你得到 '+stars+' 顆星'+(gameRun.index<GAME_LEVELS.length-1?'，下一關已解鎖！':'，試玩版三關全部完成！'):'答對 8 題就能過關，先複習下面答錯的內容，再重新挑戰。')));
+  if(gameRun.wrongLines.length){
+    shell.appendChild(el('h3','','📌 這次要再記住的內容'));
+    const list=el('div','review-list');
+    [...new Map(gameRun.wrongLines.map(x=>[x.en,x])).values()].forEach(line=>{
+      const item=el('div','review-item',line.en+'（'+line.zh+'）');
+      const play=el('button','nav-btn','🔊 聽發音');play.type='button';play.style.marginLeft='10px';
+      play.addEventListener('click',()=>playGameLine(line));item.appendChild(play);list.appendChild(item);
+    });
+    shell.appendChild(list);
+  }
+  const actions=el('div','game-actions');
+  const again=el('button','game-start','再玩一次');again.type='button';
+  again.addEventListener('click',()=>startGameLevel(gameRun.index));actions.appendChild(again);
+  if(passed&&gameRun.index<GAME_LEVELS.length-1){
+    const nextLevel=el('button','listen-btn','挑戰下一關 →');nextLevel.type='button';
+    nextLevel.addEventListener('click',()=>startGameLevel(gameRun.index+1));actions.appendChild(nextLevel);
+  }
+  const levels=el('button','nav-btn','回選關卡');levels.type='button';levels.addEventListener('click',openGameHome);
+  const homeBtn=el('button','nav-btn','回首頁');homeBtn.type='button';homeBtn.addEventListener('click',gameBackHome);
+  actions.append(levels,homeBtn);shell.appendChild(actions);
+}
+
 renderHome();
 </script>
 </body>
