@@ -140,6 +140,8 @@
   .school{background:linear-gradient(90deg,#d9046c,#e85d04);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
   .subtitle{color:#5c3d00}
   .kicker{color:#b00057}
+  .school{display:inline-flex;align-items:center;gap:.35em;flex-wrap:wrap;justify-content:center;font-size:1.12rem}
+  .school .grade-big{font-size:clamp(2rem,8vw,2.8rem);line-height:1;font-weight:1000;letter-spacing:.08em;color:#fff7bf;text-shadow:0 2px 0 rgba(0,0,0,.22)}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;max-width:min(92vw,560px);
     background:#102a43;color:#fff;font-weight:800;line-height:1.55;border-radius:18px;padding:14px 18px;
     box-shadow:0 16px 36px rgba(16,42,67,.32);text-align:center}
@@ -156,7 +158,7 @@
 <body>
 <div class="wrap">
   <header>
-    <span class="school">霧峰區五福國小・六年級</span>
+    <span class="school">霧峰區五福國小・<strong class="grade-big">六年級</strong></span>
     <h1>Let's <span class="talk">Learn</span> <span class="english">English!</span></h1>
     <p class="subtitle">英語手冊發音練習</p>
     <p class="hint">翻開紙本手冊，選擇同一頁，點播放按鈕聽單字或句子。先跟著唸熟，再帶手冊找老師認證。</p>
